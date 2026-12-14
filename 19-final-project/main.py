@@ -20,14 +20,31 @@ def save(path, expenses):
             file.write(str(amount) + "\n")
 
 
+def amount(text):
+    try:
+        n = int(text)
+        if n > 0:
+            return n
+    except ValueError:
+        pass
+    return None
+
+
 expenses = load("expenses.txt")
 
 while True:
-    choice = int(input('1 add, 2 total, 0 exit: '))
+    try:
+        choice = int(input('1 add, 2 total, 0 exit: '))
+    except ValueError:
+        continue
+
     if choice == 1:
-        amount = int(input('Cents: '))
-        expenses.append(amount)
-        save("expenses.txt", expenses)
+        cents = amount(input('Cents: '))
+        if cents is None:
+            print("Invalid amount")
+        else:
+            expenses.append(cents)
+            save("expenses.txt", expenses)
     elif choice == 2:
         print(total(expenses))
     elif choice == 0:
